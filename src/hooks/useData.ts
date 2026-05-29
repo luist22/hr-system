@@ -29,14 +29,18 @@ export function useEmpleados() {
 
   useEffect(() => { fetch() }, [fetch])
 
-  const crear = async (payload: EmpleadoInsert): Promise<boolean> => {
-    const { error } = await supabase.from('empleados').insert(payload)
-    if (error) { toast.error(error.message); return false }
-    toast.success('Empleado registrado correctamente')
-    fetch()
-    return true
-  }
 
+
+
+  const crear = async (payload: EmpleadoInsert): Promise<boolean> => {
+  const { error } = await supabase
+    .from('empleados')
+    .insert(payload as any)  // ← agrega "as any"
+  if (error) { toast.error(error.message); return false }
+  toast.success('Empleado registrado correctamente')
+  fetch()
+  return true
+}
   const actualizar = async (id: string, payload: EmpleadoUpdate): Promise<boolean> => {
     const { error } = await supabase.from('empleados').update(payload).eq('id', id)
     if (error) { toast.error(error.message); return false }
@@ -143,7 +147,7 @@ export function useComedor(fechaFiltro?: string) {
   useEffect(() => { fetch() }, [fetch])
 
   const registrar = async (payload: ComedorConsumoInsert): Promise<boolean> => {
-    const { error } = await supabase.from('comedor_consumos').insert(payload)
+    const { error } = await supabase.from('comedor_consumos').insert([payload])
     if (error) { toast.error(error.message); return false }
     toast.success('Consumo registrado')
     fetch()
